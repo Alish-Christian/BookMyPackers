@@ -37,9 +37,18 @@ export default function TestToolsPage() {
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ password }),
       });
-      const data = await response.json();
+      const data: unknown = await response.json().catch(() => null);
+      if (data === null) {
+        setAuthenticated(false);
+        setResult({
+          title: 'Login failed',
+          body: { error: `Server returned an invalid response (HTTP ${response.status}).` },
+        });
+        return;
+      }
       setAuthenticated(response.ok);
       setResult({ title: response.ok ? 'Logged in' : 'Login failed', body: data });
+      if (response.ok) setPassword('');
     } catch (error) {
       setResult({ title: 'Login failed', body: String(error) });
     } finally {
@@ -131,6 +140,7 @@ export default function TestToolsPage() {
               onChange={(event) => setPassword(event.target.value)}
               required
               autoComplete="current-password"
+              placeholder="admin123"
             />
           </div>
           <button className="button" disabled={busy}>

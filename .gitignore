@@ -1,7 +1,9 @@
 node_modules/
 .next/
-.env*
+# Local environment variables; keep the example template trackable.
+.env
+.env.*
 !.env.example
 *.tsbuildinfo
 npm-debug.log*
-.Master_PROMPT.md
+provider-set

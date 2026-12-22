@@ -61,6 +61,11 @@ Local development: `npm run dev`, then open `http://localhost:3000/request-servi
 5. On your machine, point `.env` at the **same** Atlas database and run `npm run seed` once. The site will not allocate leads until services, providers, and rotation state exist.
 6. Open `/request-service`, `/dashboard`, and `/test-tools`. Put the production URL in the live-demo line at the top of this file.
 
+#### Production troubleshooting
+
+- If `/api/dashboard` returns `500` and enquiry submissions fail, check the Vercel **Runtime Logs** for the database error. Confirm `MONGODB_URI` is set for the Production environment, the Atlas network access list permits Vercel connections, and the URI points to the database you seeded with `npm run seed`.
+- If test-tools login returns `401`, the submitted password does not exactly match the Production `ADMIN_PASSWORD` value. If it returns `503`, that variable is missing. After changing environment variables in Vercel, redeploy so the new deployment receives them.
+
 The Mongoose connection is cached on `globalThis` so serverless invocations reuse it. Allocation and webhooks use the Node.js runtime (`export const runtime = 'nodejs'`), not the Edge runtime.
 
 ### 5. After it is live, check these
